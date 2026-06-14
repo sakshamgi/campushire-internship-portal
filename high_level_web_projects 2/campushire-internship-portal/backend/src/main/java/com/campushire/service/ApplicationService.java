@@ -1,0 +1,4 @@
+package com.campushire.service;
+import com.campushire.model.Application; import com.campushire.repository.ApplicationRepository; import lombok.RequiredArgsConstructor; import org.springframework.stereotype.Service; import java.time.LocalDateTime; import java.util.List;
+@Service @RequiredArgsConstructor
+public class ApplicationService { private final ApplicationRepository applicationRepository; public Application apply(Application application){ application.setStatus("APPLIED"); application.setAppliedAt(LocalDateTime.now()); return applicationRepository.save(application);} public Application updateStatus(Long id,String status){ Application application=applicationRepository.findById(id).orElseThrow(); application.setStatus(status); return applicationRepository.save(application);} public List<Application> all(){ return applicationRepository.findAll(); } }
